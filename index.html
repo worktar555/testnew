@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>LOVE GRCAE</title>
+
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  font-family:system-ui;
+  overflow:hidden;
+}
+
+/* ================= LOGIN ================= */
+#login-screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  z-index:9999;
+}
+
+.login-box{
+  background:#0f0f0f;
+  padding:30px;
+  border-radius:18px;
+  box-shadow:0 0 50px rgba(0,0,0,.8);
+  width: 350px;
+}
+
+.login-box input{
+  width:92%;
+  margin-bottom:14px;
+  padding:12px;
+  background:black;
+  border:1px solid #333;
+  color:white;
+  border-radius:10px;
+}
+
+.login-box button{
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:12px;
+  background:#ff4fa3;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ================= APP ================= */
+#app{
+  display:flex;
+  height:100vh;
+}
+
+.sidebar{
+  width:220px;
+  background:#090909;
+  padding:14px;
+}
+
+.sidebar button{
+  width:100%;
+  margin-bottom:10px;
+  padding:12px;
+  background:black;
+  border:1px solid #222;
+  color:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.sidebar button:hover{
+  border-color:#ff4fa3;
+}
+
+main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* ================= LOADING ================= */
+.spinner{
+  width:40px;
+  height:40px;
+  border:4px solid #333;
+  border-top-color:#ff4fa3;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-top:20px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+/* ================= HEART ================= */
+#heart{
+  white-space:pre;
+  font-size:clamp(10px,2.5vw,18px);
+  line-height:1.05;
+  text-align:center;
+  color:#ff4fa3;
+}
+
+.beat{
+  animation:beat 1.1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.08)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+#grcae{
+  margin-top:30px;
+  font-size:clamp(32px,6vw,64px);
+  letter-spacing:10px;
+  color:#ff4fa3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <input placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" hidden>
+  <aside class="sidebar">
+    <button onclick="menu()">Dashboard</button>
+    <button onclick="menu()">Analytics</button>
+    <button onclick="menu()">Reports</button>
+    <button onclick="menu()">Users</button>
+    <button onclick="menu()">Messages</button>
+    <button onclick="menu()">Billing</button>
+    <button onclick="menu()">Security</button>
+    <button onclick="menu()">Integrations</button>
+    <button onclick="menu()">System Logs</button>
+  </aside>
+
+  <main id="panel">
+    <h1>Welcome</h1>
+    <p>Please select a menu</p>
+  </main>
+</div>
+
+<script>
+let clicks = 0;
+const UNLOCK = 20;
+
+function login(){
+  document.getElementById("login-screen").remove();
+  document.getElementById("app").hidden = false;
+}
+
+function menu(){
+  clicks++;
+  const p = document.getElementById("panel");
+
+  if(clicks < UNLOCK){
+    p.innerHTML = `
+      <h1>Loading</h1>
+      <p>Fetching encrypted data...</p>
+      <div class="spinner"></div>
+    `;
+    return;
+  }
+
+p.innerHTML = `
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;">
+<pre id="heart" class="beat">
+            ❤️❤️❤️❤️❤️          ❤️❤️❤️❤️❤️          
+     ❤️❤️❤️❤️❤️❤️❤️❤️      ❤️❤️❤️❤️❤️❤️❤️❤️      
+    ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️  ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️    
+  ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️  
+  ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️  
+  ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️  
+  ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️  
+    ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️    
+      ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️      
+       ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️        
+          ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️          
+            ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️            
+              ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️              
+                ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️                
+                  ❤️❤️❤️❤️❤️❤️❤️❤️                  
+                    ❤️❤️❤️❤️❤️❤️                    
+                      ❤️❤️❤️❤️                      
+                          ❤️                           
+</pre>
+<div id="grcae">GRCAE KANYARAT</div>
+</div>
+`;
+}
+</script>
+
+</body>
+</html>
